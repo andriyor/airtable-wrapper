@@ -37,7 +37,7 @@ export const Tables = ({ tables, loading, onMove }: Props) => {
             <Loader size="sm" />
           </div>
         ) : filtered.length === 0 ? (
-          <Paper withBorder p="lg" radius="md">
+          <Paper withBorder p="lg">
             <Text c="dimmed" ta="center" size="sm">
               {tables.length === 0
                 ? "No tables yet. Use “Sync from Airtable” to load them."
@@ -48,7 +48,7 @@ export const Tables = ({ tables, loading, onMove }: Props) => {
           <ul className="flex flex-col gap-2">
             {filtered.map((table) => (
               <li key={table.id}>
-                <Paper withBorder radius="md" px="md" py="sm">
+                <Paper withBorder px="md" py="sm">
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <Text fw={500} truncate>

@@ -37,10 +37,16 @@ import "./App.css";
 import { useAPI } from "@/api";
 import type { BasePublicWithTables, TablePublicWithBase } from "@/client";
 import { Bases, type MoveSelection } from "./features/Bases";
+import { ColorSchemeToggle } from "./features/ColorSchemeToggle";
 import { Refetch } from "./features/Refetch";
 import { Tables } from "./features/Tables";
 
-const theme = createTheme({});
+const theme = createTheme({
+  primaryColor: "indigo",
+  defaultRadius: "md",
+  cursorType: "pointer",
+  headings: { fontWeight: "650" },
+});
 
 const EMPTY_SELECTION: MoveSelection = { sourceBaseId: null, sourceTableId: null, destinationBaseId: null };
 
@@ -52,7 +58,7 @@ function App() {
   const reload = () => Promise.all([bases.refetch(), tables.refetch()]);
 
   return (
-    <MantineProvider theme={theme} defaultColorScheme="dark">
+    <MantineProvider theme={theme} defaultColorScheme="auto">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -61,7 +67,10 @@ function App() {
               {tables.data.length} tables in {bases.data.length} bases
             </Text>
           </div>
-          <Refetch onDone={reload} />
+          <div className="flex items-center gap-2">
+            <Refetch onDone={reload} />
+            <ColorSchemeToggle />
+          </div>
         </header>
 
         <main className="grid items-start gap-6 md:grid-cols-[1fr_360px]">

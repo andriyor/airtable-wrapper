@@ -84,7 +84,7 @@ export const Bases = ({ bases, selection, onChange, onMoved }: Props) => {
   };
 
   return (
-    <Paper withBorder radius="md" p="lg" component="section" aria-label="Move a table" className="md:sticky md:top-6">
+    <Paper withBorder p="lg" component="section" aria-label="Move a table" className="md:sticky md:top-6">
       <Title order={4}>Move a table</Title>
       <Text size="sm" c="dimmed" mb="md">
         Copies the table and its records into another base.
