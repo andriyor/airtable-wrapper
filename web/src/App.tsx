@@ -1,4 +1,4 @@
-import { createTheme, MantineProvider, Text, Title } from "@mantine/core";
+import { createTheme, MantineProvider, Text, Title, type MantineColorsTuple } from "@mantine/core";
 import { useState } from "react";
 
 import "@mantine/core/styles/baseline.css";
@@ -41,8 +41,39 @@ import { ColorSchemeToggle } from "./features/ColorSchemeToggle";
 import { Refetch } from "./features/Refetch";
 import { Tables } from "./features/Tables";
 
+// GitHub "Dark dimmed" palette: 0 text, 2 muted text, 4 border, 5 hover, 6 input, 7 canvas, 8 page
+const githubDark: MantineColorsTuple = [
+  "#adbac7",
+  "#909dab",
+  "#768390",
+  "#636e7b",
+  "#444c56",
+  "#373e47",
+  "#2d333b",
+  "#22272e",
+  "#1c2128",
+  "#1c2128",
+];
+
+// Primer blues placed by the role Mantine reads them for (not a monotonic scale):
+// 3 dark-mode light/subtle text, 6/7 light primary + hover, 8/9 dark primary + hover
+const githubBlue: MantineColorsTuple = [
+  "#ddf4ff",
+  "#b6e3ff",
+  "#80ccff",
+  "#539bf5",
+  "#4184e4",
+  "#388bfd",
+  "#0969da",
+  "#0550ae",
+  "#316dca",
+  "#255ab2",
+];
+
 const theme = createTheme({
-  primaryColor: "indigo",
+  colors: { dark: githubDark, github: githubBlue },
+  primaryColor: "github",
+  primaryShade: { light: 6, dark: 8 },
   defaultRadius: "md",
   cursorType: "pointer",
   headings: { fontWeight: "650" },
