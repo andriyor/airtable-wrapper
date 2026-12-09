@@ -27,6 +27,12 @@ Effortlessly move tables across bases
 
 ## Development
 
+Build the frontend first; the backend serves `web/dist` and won't start without it.
+
+```sh
+cd web && pnpm install && pnpm build
+```
+
 Backend commands run from `backend/`.
 
 ```sh

@@ -1,3 +1,13 @@
+# Build the frontend
+FROM node:24-slim AS web
+WORKDIR /web
+RUN corepack enable
+COPY web/package.json web/pnpm-lock.yaml ./
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
+COPY web/ ./
+RUN pnpm build
+
 # https://github.com/astral-sh/uv-docker-example/blob/main/Dockerfile
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
@@ -21,7 +31,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Then, add the rest of the project source code and install it
 # Installing separately from its dependencies allows optimal layer caching
 COPY backend /app/backend
-COPY web/dist /app/web/dist
+COPY --from=web /web/dist /app/web/dist
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev
 
