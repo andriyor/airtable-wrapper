@@ -9,7 +9,7 @@ COPY web/ ./
 RUN pnpm build
 
 # https://github.com/astral-sh/uv-docker-example/blob/main/Dockerfile
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim
 
 WORKDIR /app/backend
 
