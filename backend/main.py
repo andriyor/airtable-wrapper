@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -26,7 +27,7 @@ app.add_middleware(
 app.include_router(bases_router)
 app.include_router(change_router)
 
-app.mount("/", StaticFiles(directory="web/dist", html=True), name="web")
+app.mount("/", StaticFiles(directory=Path(__file__).parent.parent / "web" / "dist", html=True), name="web")
 
 
 @asynccontextmanager

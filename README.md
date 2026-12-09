@@ -27,6 +27,12 @@ Effortlessly move tables across bases
 
 ## Development
 
+Backend commands run from `backend/`.
+
+```sh
+cd backend
+```
+
 ```sh
 uv sync
 ```

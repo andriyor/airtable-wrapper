@@ -1,9 +1,9 @@
 .git
 node_modules
 .idea
-.venv
+**/.venv
 .ropeproject
-__pycache__
+**/__pycache__
 web/node_modules
 web/.parcel-cache
 web/parcel-bundle-reports

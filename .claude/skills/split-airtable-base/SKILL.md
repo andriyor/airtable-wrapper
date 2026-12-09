@@ -6,11 +6,11 @@ description: Split an Airtable base that is near its record limit into several b
 # Split an Airtable base
 
 Airtable links (`multipleRecordLinks`) only work inside one base. Tables that link to each other must
-end up in the same base. Do the copying with `cli.py` in this repo, never by retyping records through
+end up in the same base. Do the copying with `backend/cli.py` in this repo, never by retyping records through
 chat: it copies text exactly and checks every table afterwards.
 
 Requires `AIRTABLE_API` in `.env` (a token with `schema.bases:read/write` and `data.records:read/write`).
-Run commands from the repo root with `uv run python cli.py ...`.
+Run commands from `backend/` with `uv run python cli.py ...`.
 
 ## Steps
 
@@ -41,7 +41,7 @@ Run commands from the repo root with `uv run python cli.py ...`.
    `actionId` for `revert_action`), or ask the user to delete them in the UI. Until then, new records
    added to the old tables won't reach the copies.
 
-## Gotchas `move.py` already handles
+## Gotchas `backend/move.py` already handles
 
 - Field options must be in camelCase (`timeZone`), so the schema is dumped `by_alias=True`. Date
   timezones stay `client`/`utc` as in the source; plain `UTC` is rejected.
