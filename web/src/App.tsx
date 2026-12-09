@@ -1,4 +1,5 @@
-import { createTheme, MantineProvider } from "@mantine/core";
+import { createTheme, MantineProvider, Text, Title } from "@mantine/core";
+import { useState } from "react";
 
 import "@mantine/core/styles/baseline.css";
 import "@mantine/core/styles/default-css-variables.css";
@@ -20,26 +21,71 @@ import "@mantine/core/styles/InlineInput.css";
 import "@mantine/core/styles/Flex.css";
 import "@mantine/core/styles/FloatingIndicator.css";
 import "@mantine/core/styles/ActionIcon.css";
+import "@mantine/core/styles/Tooltip.css";
 
 import "@mantine/core/styles/Button.css";
 import "@mantine/core/styles/Card.css";
 import "@mantine/core/styles/List.css";
 import "@mantine/core/styles/Combobox.css";
+import "@mantine/core/styles/Alert.css";
+import "@mantine/core/styles/Anchor.css";
+import "@mantine/core/styles/Badge.css";
+import "@mantine/core/styles/Text.css";
+import "@mantine/core/styles/Title.css";
+
+import "./App.css";
+import { useAPI } from "@/api";
+import type { BasePublicWithTables, TablePublicWithBase } from "@/client";
+import { Bases, type MoveSelection } from "./features/Bases";
+import { Refetch } from "./features/Refetch";
+import { Tables } from "./features/Tables";
 
 const theme = createTheme({});
 
-import "./App.css";
-import { Bases } from "./features/Bases";
-import { Tables } from "./features/Tables";
-import { Refetch } from "@/features/Refetch.tsx";
+const EMPTY_SELECTION: MoveSelection = { sourceBaseId: null, sourceTableId: null, destinationBaseId: null };
 
 function App() {
+  const bases = useAPI<BasePublicWithTables[]>("/bases", []);
+  const tables = useAPI<TablePublicWithBase[]>("/tables", []);
+  const [selection, setSelection] = useState<MoveSelection>(EMPTY_SELECTION);
+
+  const reload = () => Promise.all([bases.refetch(), tables.refetch()]);
+
   return (
     <MantineProvider theme={theme} defaultColorScheme="dark">
-      <div className="flex gap-10 p-10">
-        <Tables />
-        <Bases />
-        <Refetch />
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <Title order={2}>Airtable wrapper</Title>
+            <Text size="sm" c="dimmed">
+              {tables.data.length} tables in {bases.data.length} bases
+            </Text>
+          </div>
+          <Refetch onDone={reload} />
+        </header>
+
+        <main className="grid items-start gap-6 md:grid-cols-[1fr_360px]">
+          <Tables
+            tables={tables.data}
+            loading={tables.loading}
+            onMove={(table) =>
+              setSelection({
+                sourceBaseId: table.baseId != null ? String(table.baseId) : null,
+                sourceTableId: String(table.id),
+                destinationBaseId: null,
+              })
+            }
+          />
+          <Bases
+            bases={bases.data}
+            selection={selection}
+            onChange={setSelection}
+            onMoved={() => {
+              setSelection(EMPTY_SELECTION);
+              return reload();
+            }}
+          />
+        </main>
       </div>
     </MantineProvider>
   );

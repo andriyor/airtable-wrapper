@@ -1,6 +1,6 @@
 import os
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from pyairtable import Api
 
@@ -24,22 +24,28 @@ class Change(BaseModel):
     destinationBaseAirtableId: str
 
 
-def change_airtable_base(item: Change):
-    copy_table(api, item.sourceBaseAirtableId, item.sourceTableName, item.destinationBaseAirtableId)
+def change_airtable_base(item: Change) -> str:
+    """Copy the table in Airtable; returns the new table's id."""
+    return copy_table(api, item.sourceBaseAirtableId, item.sourceTableName, item.destinationBaseAirtableId).id
 
 
-def update_table(item: Change, session: SessionDep):
+def update_table(item: Change, new_table_id: str, session: SessionDep):
     source_table = session.get(Table, item.sourceTableId)
     source_table.base_id = item.destinationBaseId
+    source_table.table_id = new_table_id
     session.commit()
     session.refresh(source_table)
 
 
 @router.post("/change")
-async def change(item: Change, session: SessionDep):
-    update_table(item, session)
-    change_airtable_base(item)
-    return
+def change(item: Change, session: SessionDep):
+    # copy first: the local DB only changes once Airtable has the table
+    try:
+        new_table_id = change_airtable_base(item)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    update_table(item, new_table_id, session)
+    return {"tableId": new_table_id}
 
 
 @router.post("/refetch")
