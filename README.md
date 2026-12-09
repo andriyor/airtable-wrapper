@@ -19,7 +19,6 @@ Effortlessly move tables across bases
 - [ ] copy table descripton
 - [ ] test refetch
 
-
 ## Tech debt
 
 - [x] try to use podman instead of docker (cannot find external Dockerfile)
@@ -28,14 +27,14 @@ Effortlessly move tables across bases
 
 ## Development
 
-```shell
+```sh
 uv sync
 ```
 
-```shell
+```sh
 uv run fastapi dev main.py
 ```
 
-```shell
+```sh
 uv run fastapi run main.py
 ```
