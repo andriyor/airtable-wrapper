@@ -92,11 +92,14 @@ function App() {
     <MantineProvider theme={theme} defaultColorScheme="auto">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 p-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <Title order={2}>Airtable wrapper</Title>
-            <Text size="sm" c="dimmed">
-              {tables.data.length} tables in {bases.data.length} bases
-            </Text>
+          <div className="flex items-center gap-3">
+            <img src="/favicon.svg" alt="" width={40} height={40} />
+            <div>
+              <Title order={2}>Airtable wrapper</Title>
+              <Text size="sm" c="dimmed">
+                {tables.data.length} tables in {bases.data.length} bases
+              </Text>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <Refetch onDone={reload} />
